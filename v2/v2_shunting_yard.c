@@ -322,7 +322,7 @@ int main(){
 					operands[operands_length++] = createNumber(number, &number_length, &integerDigits, &periods);
 					// printf("number created: operands[%d] = %lf\n", operands_length - 1, operands[operands_length - 1]);
 					if(operands_length == operands_size){
-						operands = realloc(operands, ++operands_size);
+						operands = realloc(operands, ++operands_size * sizeof(double));
 					}
 				} 
 				while((operators_length > 0 && operators[operators_length - 1] != '(' ) && (precedence(operators[operators_length - 1]) > precedence(character) || (precedence(operators[operators_length - 1])== precedence(character)&& leftAssociative(character)))){
@@ -330,10 +330,10 @@ int main(){
 					operate(operators[operators_length - 1], operands, &operands_length);
 					operators_length--;
 				}
-				operators = realloc(operators, operators_length + 1);
+				operators = realloc(operators, (operators_length + 1)* sizeof(char));
 				operators[operators_length++] = character;
 				if(operators_length == operators_size){
-					operators = realloc(operators, ++operators_size);
+					operators = realloc(operators, ++operators_size * sizeof(char));
 				}
 				break;
 			case '\n': case EOF: case ')':
@@ -341,7 +341,7 @@ int main(){
 					operands[operands_length++] = createNumber(number, &number_length, &integerDigits, &periods);
 					// printf("number created: operands[%d] = %lf\n", operands_length - 1, operands[operands_length - 1]);
 					if(operands_length == operands_size){
-						operands = realloc(operands, ++operands_size);
+						operands = realloc(operands, ++operands_size  * sizeof(double));
 					}
 				}
 				if(operators_length > 0 && operators[operators_length - 1] == ')'){
@@ -355,7 +355,7 @@ int main(){
 				if(operators_length > 0 && operators[operators_length - 1] == '('){ //If the for has calculated what's between parethesis the las operator would be a closing parenthesis, finally we delete it
 					if(character == ')') operators[operators_length - 1] = character;
 				}
-				operators = realloc(operators, operators_length);
+				operators = realloc(operators, operators_length * sizeof(char));
 				break;
 			case '(':
 				operators[operators_length++] = character;
